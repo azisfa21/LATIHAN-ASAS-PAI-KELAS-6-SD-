@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal ASAS PAI Kelas VI - SDN Bandarharjo 02</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Amiri (untuk teks Arab) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Nuansa hijau lembut islami */
+        }
+        .font-arab {
+            font-family: 'Amiri', serif;
+            line-height: 2.2;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-700 p-2.5 rounded-xl border border-emerald-600 shadow-inner">
+                    <i class="fas fa-mosque text-2xl text-amber-300"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight">ASAS GASAL PAI & BP</h1>
+                    <p class="text-xs text-emerald-200">Kelas VI • SDN Bandarharjo 02 Semarang</p>
+                </div>
+            </div>
+
+            <!-- Timer & Info Bar (Tampil saat ujian berlangsung) -->
+            <div id="examHeaderControls" class="hidden flex items-center space-x-3 sm:space-x-6">
+                <div class="bg-emerald-900/80 px-3.5 py-1.5 rounded-lg border border-emerald-700 flex items-center space-x-2">
+                    <i class="far fa-clock text-amber-300"></i>
+                    <span id="timerDisplay" class="font-mono font-bold text-sm sm:text-base tracking-wider">90:00</span>
+                </div>
+                <button onclick="openSubmitModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow transition flex items-center space-x-1.5">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Selesai</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- 1. HALAMAN MULAI (WELCOME SCREEN) -->
+        <div id="welcomeScreen" class="max-w-3xl mx-auto bg-white rounded-2xl shadow-lg border border-emerald-100 overflow-hidden my-4">
+            <div class="bg-gradient-to-r from-emerald-700 to-teal-700 p-6 sm:p-8 text-white text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 opacity-10 transform translate-x-4 -translate-y-4">
+                    <i class="fas fa-book-quran text-9xl"></i>
+                </div>
+                <span class="inline-block bg-emerald-900/50 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full mb-3 border border-emerald-500/30">
+                    Kurikulum Merdeka • Tahun Pelajaran 2026 / 2027
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Latihan Asesmen Sumatif Akhir Semester</h2>
+                <p class="text-emerald-100 text-sm sm:text-base">Pendidikan Agama Islam dan Budi Pekerti — Fase C / Kelas VI</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- Info Kisi-Kisi -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="text-emerald-600 font-bold text-xl">40</div>
+                        <div class="text-xs text-slate-500 font-medium">Total Soal</div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="text-emerald-600 font-bold text-xl">90</div>
+                        <div class="text-xs text-slate-500 font-medium">Menit Waktu</div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="text-emerald-600 font-bold text-xl">25 PG</div>
+                        <div class="text-xs text-slate-500 font-medium">Pilihan Ganda</div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="text-emerald-600 font-bold text-xl">15</div>
+                        <div class="text-xs text-slate-500 font-medium">Isian & Uraian</div>
+                    </div>
+                </div>
+
+                <!-- Form Identitas Siswa -->
+                <div class="bg-emerald-50/70 p-5 rounded-xl border border-emerald-200 space-y-4">
+                    <h3 class="font-bold text-emerald-900 flex items-center gap-2">
+                        <i class="fas fa-user-graduate text-emerald-600"></i> Identitas Peserta Latihan
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="studentName" class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap *</label>
+                            <input type="text" id="studentName" placeholder="Masukkan nama lengkap..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm bg-white">
+                        </div>
+                        <div>
+                            <label for="studentNumber" class="block text-xs font-semibold text-slate-700 mb-1">Nomor Absen / Kelas</label>
+                            <input type="text" id="studentNumber" placeholder="Contoh: 12 / VI-A" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm bg-white">
+                        </div>
+                    </div>
+                    <p id="nameError" class="text-red-600 text-xs font-medium hidden"><i class="fas fa-exclamation-circle"></i> Mohon isi nama lengkap terlebih dahulu sebelum memulai.</p>
+                </div>
+
+                <!-- Materi yang Diujikan -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-700 mb-2">Cakupan Materi Sesuai Kisi-Kisi:</h4>
+                    <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <li><strong>Bab 1:</strong> Q.S. Aḍ-Ḍuḥā (Membaca, Tajwid, Menulis, Menghafal & Pesan Pokok)</li>
+                        <li><strong>Bab 2:</strong> Asmaulhusna (al-Gaffār, al-‘Afuw, al-Wāḥid, al-Ṣamad) & Tobat/Ampunan</li>
+                        <li><strong>Bab 3:</strong> Akhlak Terpuji (Maaf dan Memaafkan serta Menyatakan Penyesalan)</li>
+                        <li><strong>Bab 4:</strong> Hukum Halal dan Haram (Definisi, Dasar Hukum, Sebab & Penerapan)</li>
+                        <li><strong>Bab 5:</strong> Kisah Teladan Khulafaurasyidin (Abu Bakar al-Ṣiddiq & Umar bin Khattab)</li>
+                    </ul>
+                </div>
+
+                <button onclick="startExam()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transition transform active:scale-[0.99] flex items-center justify-center space-x-2 text-base">
+                    <span>Mulai Mengerjakan Soal</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. HALAMAN UJIAN (EXAM SCREEN) -->
+        <div id="examScreen" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Kolom Kiri: Area Soal (8 Kolom di Desktop) -->
+            <div class="lg:col-span-8 bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                <!-- Header Soal -->
+                <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center space-x-2">
+                        <span id="questionNumberBadge" class="bg-emerald-600 text-white font-bold text-sm px-3 py-1 rounded-lg">Soal No. 1</span>
+                        <span id="questionTypeBadge" class="bg-blue-100 text-blue-800 font-semibold text-xs px-2.5 py-1 rounded-md">Pilihan Ganda</span>
+                    </div>
+                    <span id="questionTopicBadge" class="text-xs font-medium text-slate-500 bg-slate-200/70 px-2.5 py-1 rounded-md">Materi: Q.S. Aḍ-Ḍuḥā</span>
+                </div>
+
+                <!-- Isi Pertanyaan -->
+                <div class="p-5 sm:p-7">
+                    <div id="questionContent" class="text-slate-800 text-base sm:text-lg leading-relaxed mb-6">
+                        <!-- Konten soal dirender di sini -->
+                    </div>
+
+                    <!-- Area Jawaban (Dinamis sesuai tipe soal) -->
+                    <div id="answerArea" class="space-y-3">
+                        <!-- Opsi PG / Input Isian / Textarea Uraian dirender di sini -->
+                    </div>
+                </div>
+
+                <!-- Footer Navigasi Soal -->
+                <div class="bg-slate-50 border-t border-slate-200 px-5 py-4 flex items-center justify-between">
+                    <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                        <i class="fas fa-chevron-left"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <button id="doubtBtn" onclick="toggleDoubt()" class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm flex items-center space-x-2 transition">
+                        <i class="far fa-flag"></i>
+                        <span>Ragu-ragu</span>
+                    </button>
+
+                    <button id="nextBtn" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center space-x-2 transition">
+                        <span>Selanjutnya</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Navigasi Nomor Soal (4 Kolom di Desktop) -->
+            <div class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-200 p-5 sticky top-20">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                    <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                        <i class="fas fa-th text-emerald-600"></i> Navigasi Nomor Soal
+                    </h3>
+                    <span id="answeredCount" class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">0 / 40 Terjawab</span>
+                </div>
+
+                <!-- Keterangan Warna -->
+                <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 mb-4 bg-slate-50 p-2.5 rounded-lg">
+                    <div class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Dijawab</div>
+                    <div class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu</div>
+                    <div class="flex items-center gap-1"><span class="w-3 h-3 rounded border border-slate-300 bg-white inline-block"></span> Belum</div>
+                </div>
+
+                <!-- Grid Nomor Soal -->
+                <div class="space-y-4 max-h-[55vh] overflow-y-auto pr-1">
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">I. Pilihan Ganda (1 - 25)</p>
+                        <div id="navGridPG" class="grid grid-cols-5 gap-2"></div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">II. Isian Singkat (26 - 35)</p>
+                        <div id="navGridIsian" class="grid grid-cols-5 gap-2"></div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">III. Uraian (36 - 40)</p>
+                        <div id="navGridUraian" class="grid grid-cols-5 gap-2"></div>
+                    </div>
+                </div>
+
+                <button onclick="openSubmitModal()" class="w-full mt-5 bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-xl text-sm shadow transition flex items-center justify-center gap-2">
+                    <i class="fas fa-check-double text-emerald-400"></i> Kumpulkan Jawaban
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. HALAMAN HASIL & PEMBAHASAN (RESULT SCREEN) -->
+        <div id="resultScreen" class="hidden max-w-4xl mx-auto space-y-6">
+            <!-- Kartu Skor Utama -->
+            <div class="bg-white rounded-2xl shadow-lg border border-emerald-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-800 to-teal-700 p-6 sm:p-8 text-white text-center">
+                    <h2 class="text-2xl font-extrabold mb-1">Hasil Latihan ASAS PAI Kelas VI</h2>
+                    <p id="resultStudentInfo" class="text-emerald-200 text-sm"></p>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                        <!-- Lingkaran Skor Estimasi -->
+                        <div class="flex flex-col items-center justify-center p-4 bg-emerald-50 rounded-2xl border border-emerald-200">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">Skor Estimasi Total</span>
+                            <div id="finalScoreDisplay" class="text-5xl font-black text-emerald-700 my-1">0</div>
+                            <span class="text-xs text-slate-500">Skala Nilai 0 - 100</span>
+                        </div>
+
+                        <!-- Rincian Per Bagian -->
+                        <div class="md:col-span-2 space-y-3">
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-800">I. Pilihan Ganda (25 Soal)</div>
+                                    <div class="text-xs text-slate-500">Penilaian otomatis sistem</div>
+                                </div>
+                                <div id="pgScoreDetail" class="font-bold text-emerald-700 text-base">0 / 25 Benar</div>
+                            </div>
+
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-800">II. Isian Singkat (10 Soal)</div>
+                                    <div class="text-xs text-slate-500">Pencocokan kata kunci otomatis</div>
+                                </div>
+                                <div id="isianScoreDetail" class="font-bold text-blue-700 text-base">0 / 10 Tepat</div>
+                            </div>
+
+                            <div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-800">III. Uraian (5 Soal)</div>
+                                    <div class="text-xs text-slate-500">Evaluasi berbasis kelengkapan poin kunci</div>
+                                </div>
+                                <div id="uraianScoreDetail" class="font-bold text-purple-700 text-base">Terjawab</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap justify-center gap-3">
+                        <button onclick="location.reload()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+                            <i class="fas fa-redo"></i> Ulangi Latihan
+                        </button>
+                        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition flex items-center gap-2">
+                            <i class="fas fa-print"></i> Cetak Hasil
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kunci Jawaban & Pembahasan Lengkap -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2 border-b pb-3">
+                    <i class="fas fa-book-open text-emerald-600"></i> Pembahasan & Kunci Jawaban Lengkap (40 Soal)
+                </h3>
+                <div id="reviewContainer" class="space-y-4">
+                    <!-- Item pembahasan dirender di sini -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-8">
+        <p>Disusun berdasarkan Kisi-Kisi Penulisan Soal ASAS Gasal PAI & BP Kelas VI (TP 2026/2027) — SD Negeri Bandarharjo 02 Semarang.</p>
+    </footer>
+
+    <!-- MODAL KONFIRMASI SELESAI (Pengganti confirm()) -->
+    <div id="submitModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4 mx-auto">
+                <i class="fas fa-question-circle"></i>
+            </div>
+            <h3 class="text-lg font-bold text-center text-slate-800 mb-2">Kumpulkan Jawaban Sekarang?</h3>
+            <p id="modalSummaryText" class="text-sm text-slate-600 text-center mb-6">
+                Pastikan semua soal telah diperiksa dengan teliti.
+            </p>
+            <div class="flex gap-3">
+                <button onclick="closeSubmitModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                    Periksa Lagi
+                </button>
+                <button onclick="finishExam()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                    Ya, Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DATA SOAL & LOGIKA APLIKASI -->
+    <script>
+        /**
+         * BANK SOAL LENGKAP (40 BUTIR)
+         * Disusun secara presisi mengikuti setiap baris & indikator pada Kisi-Kisi Soal ASAS Gasal PAI Kelas VI
+         */
+        const questions = [
+            // ================= BAGIAN I: PILIHAN GANDA (NO. 1 - 25) =================
+            {
+                no: 1,
+                type: 'pg',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Tajwid Qalqalah)',
+                question: `Perhatikan ayat ke-3 dari Q.S. Aḍ-Ḍuḥā berikut ini!<br>
+                <div class="font-arab text-2xl sm:text-3xl text-right bg-emerald-50/60 p-4 rounded-xl my-3 border border-emerald-100" dir="rtl">
+                    مَا وَدَّعَكَ رَبُّكَ وَمَا قَلٰىۗ
+                </div>
+                Di bawah ini yang merupakan pengertian dan contoh huruf hukum bacaan <strong>qalqalah</strong> yang benar adalah ....`,
+                options: [
+                    "Membaca huruf dengan memantul apabila berharakat sukun, seperti huruf ق، ط، ب، ج، د",
+                    "Membaca huruf dengan dengung selama 2 harakat seperti pada lafal وَمَا",
+                    "Membaca panjang 2 harakat pada lafal رَبُّكَ karena bertemu fathah",
+                    "Membaca jelas tanpa dengung pada huruf مَا وَدَّعَكَ"
+                ],
+                answer: 0,
+                explanation: "Qalqalah artinya memantul. Huruf qalqalah ada 5 yang disingkat 'Baju Di Thoqo' (ب، ج، د، ط، ق). Apabila salah satu huruf tersebut berharakat sukun (mati), maka dibaca memantul."
+            },
+            {
+                no: 2,
+                type: 'pg',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Transliterasi)',
+                question: `Perhatikan potongan ayat Q.S. Aḍ-Ḍuḥā berikut ini!<br>
+                <div class="font-arab text-2xl sm:text-3xl text-right bg-emerald-50/60 p-4 rounded-xl my-3 border border-emerald-100" dir="rtl">
+                    وَلَلْاٰخِرَةُ خَيْرٌ لَّكَ مِنَ الْاُوْلٰىۗ
+                </div>
+                Penulisan transliterasi Latin yang benar untuk potongan ayat di atas adalah ....`,
+                options: [
+                    "Wa lal-ākhiratu khairul laka minal-ūlā",
+                    "Wa la'ākhiratu khairun laka minal-ūlā",
+                    "Wa lal-ākhiratu khairul laka minal-ākhirah",
+                    "Wa lākhiratu khairul laka minal-ūlā"
+                ],
+                answer: 0,
+                explanation: "Potongan ayat ke-4 Q.S. Aḍ-Ḍuḥā berbunyi 'Wa lal-ākhiratu khairul laka minal-ūlā' (tanwin bertemu lam dibaca idgham bilaghunnah: khairul laka)."
+            },
+            {
+                no: 3,
+                type: 'pg',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Menghitung Huruf Hijaiyah)',
+                question: `Perhatikan lafal ayat pertama Q.S. Aḍ-Ḍuḥā berikut!<br>
+                <div class="font-arab text-2xl sm:text-3xl text-right bg-emerald-50/60 p-4 rounded-xl my-3 border border-emerald-100" dir="rtl">
+                    وَالضُّحٰىۙ
+                </div>
+                Jumlah huruf hijaiyah yang menyusun ayat di atas (termasuk alif lam) adalah sebanyak ... huruf.`,
+                options: [
+                    "4 huruf",
+                    "5 huruf",
+                    "6 huruf",
+                    "7 huruf"
+                ],
+                answer: 1,
+                explanation: "Lafal وَالضُّحٰى tersusun atas 5 huruf hijaiyah: Wawu (و), Alif (ا), Lam (ل), Dhad (ض), dan Ha (ح) yang diikuti alif bengkok/alif maqsurah (ى) sebagai tanda baca panjang (atau 5 huruf inti: و - ا - ل - ض - ح)."
+            },
+            {
+                no: 4,
+                type: 'pg',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Analisis Nomor Ayat)',
+                question: `Ketika Nabi Muhammad saw. tidak menerima wahyu selama beberapa waktu (fatratul wahyi), kaum musyrikin mengejek bahwa Allah telah meninggalkan dan membenci beliau. Allah Swt. kemudian menurunkan ayat untuk membantah ejekan tersebut yang artinya: <em>"Tuhanmu tidak meninggalkan engkau (Muhammad) dan tidak (pula) membencimu."</em><br>Arti tersebut merupakan bunyi dari Q.S. Aḍ-Ḍuḥā ayat ke-....`,
+                options: [
+                    "2",
+                    "3",
+                    "4",
+                    "5"
+                ],
+                answer: 1,
+                explanation: "Ayat ke-3 berbunyi 'Mā wadda'aka rabbuka wa mā qalā' yang artinya: Tuhanmu tidak meninggalkan engkau (Muhammad) dan tidak (pula) membencimu."
+            },
+            {
+                no: 5,
+                type: 'pg',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Analisis Nomor Ayat)',
+                question: `Allah Swt. mengingatkan masa lalu Nabi Muhammad saw. bahwa dahulu beliau adalah seorang anak yatim lalu Allah melindunginya, beliau pernah bingung mencari kebenaran lalu Allah memberinya petunjuk, dan beliau pernah kekurangan lalu Allah memberinya kecukupan.<br>Pernyataan-pernyataan tersebut secara berurutan terdapat dalam Q.S. Aḍ-Ḍuḥā ayat nomor ....`,
+                options: [
+                    "1, 2, dan 3",
+                    "3, 4, dan 5",
+                    "6, 7, dan 8",
+                    "9, 10, dan 11"
+                ],
+                answer: 2,
+                explanation: "Ayat 6 tentang masa kecil beliau sebagai yatim (alam yajidka yatīman fa āwā), ayat 7 tentang pemberian petunjuk (wa wajadaka ḍāllan fa hadā), dan ayat 8 tentang pemberian kecukupan (wa wajadaka 'ā'ilan fa agnā)."
+            },
+            {
+                no: 6,
+                type: 'pg',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Menyusun Ayat)',
+                question: `Perhatikan tabel potongan ayat Q.S. Aḍ-Ḍuḥā berikut!<br>
+                <table class="w-full my-3 border-collapse border border-slate-300 text-sm">
+                    <tr class="bg-slate-100">
+                        <th class="border border-slate-300 p-2 w-16">Nomor</th>
+                        <th class="border border-slate-300 p-2">Potongan Ayat</th>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2 text-center font-bold">1</td>
+                        <td class="border border-slate-300 p-2 font-arab text-xl text-right" dir="rtl">فَلَا تَقْهَرْۗ</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2 text-center font-bold">2</td>
+                        <td class="border border-slate-300 p-2 font-arab text-xl text-right" dir="rtl">فَاَمَّا الْيَتِيْمَ</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2 text-center font-bold">3</td>
+                        <td class="border border-slate-300 p-2 font-arab text-xl text-right" dir="rtl">فَلَا تَنْهَرْ</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2 text-center font-bold">4</td>
+                        <td class="border border-slate-300 p-2 font-arab text-xl text-right" dir="rtl">وَاَمَّا السَّاۤىِٕلَ</td>
+                    </tr>
+                </table>
+                Urutan susunan Q.S. Aḍ-Ḍuḥā ayat ke-9 dan ke-10 yang benar adalah ....`,
+                options: [
+                    "2 – 1 – 4 – 3",
+                    "2 – 3 – 4 – 1",
+                    "4 – 1 – 2 – 3",
+                    "4 – 3 – 2 – 1"
+                ],
+                answer: 0,
+                explanation: "Ayat 9: فَاَمَّا الْيَتِيْمَ (2) فَلَا تَقْهَرْ (1). Ayat 10: وَاَمَّا السَّاۤىِٕلَ (4) فَلَا تَنْهَرْ (3). Jadi urutannya 2 – 1 – 4 – 3."
+            },
+            {
+                no: 7,
+                type: 'pg',
+                topic: 'Asmaulhusna (al-Gaffār, al-‘Afuw, al-Wāḥid, al-Ṣamad)',
+                question: `Meskipun manusia sering melakukan dosa dan kesalahan secara berulang-ulang, Allah Swt. senantiasa membuka pintu tobat dan menutupi dosa-dosa hamba-Nya yang bersungguh-sungguh memohon ampunan. Hal ini membuktikan bahwa Allah Swt. memiliki sifat ....`,
+                options: [
+                    "al-Gaffār",
+                    "al-Wāḥid",
+                    "al-Ṣamad",
+                    "al-Mālik"
+                ],
+                answer: 0,
+                explanation: "Al-Gaffār artinya Yang Maha Pengampun (menutupi dosa hamba-Nya berulang kali). Sedangkan al-‘Afuw artinya Yang Maha Pemaaf (menghapuskan catatan dosa hingga tak berbekas)."
+            },
+            {
+                no: 8,
+                type: 'pg',
+                topic: 'Asmaulhusna (Terjemahan Ayat)',
+                question: `Perhatikan terjemahan Q.S. Al-Ikhlāṣ ayat ke-2 berikut ini:<br>
+                <em>"Allah tempat meminta segala sesuatu."</em><br>
+                Asmaulhusna yang sesuai dengan terjemahan ayat tersebut adalah ....`,
+                options: [
+                    "al-Wāḥid",
+                    "al-Ṣamad",
+                    "al-Gaffār",
+                    "al-‘Afuw"
+                ],
+                answer: 1,
+                explanation: "Ayat ke-2 Q.S. Al-Ikhlāṣ berbunyi 'Allāhuṣ-ṣamad' yang artinya Allah tempat meminta segala sesuatu (al-Ṣamad = Maha Dibutuhkan)."
+            },
+            {
+                no: 9,
+                type: 'pg',
+                topic: 'Asmaulhusna (Urutan Ayat)',
+                question: `Perhatikan potongan-potongan ayat berikut!<br>
+                <div class="bg-slate-50 p-3 rounded-xl my-2 space-y-2 font-arab text-xl text-right" dir="rtl">
+                    <div>(A) لَمْ يَلِدْ وَلَمْ يُوْلَدْۙ</div>
+                    <div>(B) قُلْ هُوَ اللّٰهُ اَحَدٌۚ</div>
+                    <div>(C) وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ</div>
+                    <div>(D) اَللّٰهُ الصَّمَدُۚ</div>
+                </div>
+                Urutan ayat yang benar yang menunjukkan kemahaesaan Allah Swt. (al-Wāḥid / al-Aḥad) dan tempat bergantung (al-Ṣamad) adalah ....`,
+                options: [
+                    "(B) – (D) – (A) – (C)",
+                    "(B) – (A) – (D) – (C)",
+                    "(D) – (B) – (A) – (C)",
+                    "(A) – (B) – (C) – (D)"
+                ],
+                answer: 0,
+                explanation: "Urutan Q.S. Al-Ikhlāṣ ayat 1-4: (B) Qul huwallāhu aḥad, (D) Allāhuṣ-ṣamad, (A) Lam yalid wa lam yūlad, (C) Wa lam yakul lahū kufuwan aḥad."
+            },
+            {
+                no: 10,
+                type: 'pg',
+                topic: 'Cara Allah Mengampuni Kesalahan Manusia',
+                question: `Menyesali perbuatan dosa yang telah dilakukan, bertekad tidak akan mengulanginya lagi, dan kembali ke jalan yang diridai Allah Swt. disebut ....`,
+                options: [
+                    "Istiqamah",
+                    "Tobat (Taubat)",
+                    "Tawakal",
+                    "Qana'ah"
+                ],
+                answer: 1,
+                explanation: "Tobat secara bahasa berarti kembali. Secara istilah adalah menyesali perbuatan dosa, meninggalkannya, dan bertekad tidak mengulanginya lagi."
+            },
+            {
+                no: 11,
+                type: 'pg',
+                topic: 'Cara Allah Mengampuni Kesalahan Manusia',
+                question: `Ketika Rafi tidak sengaja menjatuhkan gelas milik ibunya hingga pecah, ia segera menyadari kesalahannya dan memohon ampunan kepada Allah Swt. Bacaan kalimat tayibah yang paling tepat diucapkan Rafi untuk memohon ampunan kepada Allah Swt. adalah ....`,
+                options: [
+                    "Subḥānallāh",
+                    "Alḥamdulillāh",
+                    "Astaghfirullāhal-‘aẓīm",
+                    "Allāhu Akbar"
+                ],
+                answer: 2,
+                explanation: "Kalimat istigfar 'Astaghfirullāhal-‘aẓīm' artinya Aku memohon ampun kepada Allah Yang Maha Agung."
+            },
+            {
+                no: 12,
+                type: 'pg',
+                topic: 'Meneladani Asmaulhusna',
+                question: `Aisyah melihat temannya kesulitan memahami pelajaran Matematika, padahal besok akan diadakan ulangan. Sebagai anak yang meneladani sifat <strong>al-Ṣamad</strong> (dibutuhkan/bermanfaat bagi sesama), sikap terbaik yang harus dilakukan Aisyah adalah ....`,
+                options: [
+                    "Membiarkannya belajar sendiri agar mandiri",
+                    "Membantu mengajari temannya dengan sabar dan ikhlas",
+                    "Menyuruhnya menyontek saat ulangan berlangsung",
+                    "Mengejeknya karena tidak bisa mengerjakan soal"
+                ],
+                answer: 1,
+                explanation: "Meneladani sifat al-Ṣamad dilakukan dengan cara berusaha menjadi pribadi yang bermanfaat dan selalu siap membantu orang lain yang membutuhkan pertolongan dalam kebaikan."
+            },
+            {
+                no: 13,
+                type: 'pg',
+                topic: 'Syarat Mendapat Ampunan Allah Swt.',
+                question: `Apabila seseorang berbuat salah atau zalim kepada sesama manusia (seperti mengambil barang teman atau menyakiti hatinya), maka syarat tambahan agar tobatnya diterima oleh Allah Swt. adalah ....`,
+                options: [
+                    "Cukup membaca istigfar di dalam kamar sendirian",
+                    "Meminta maaf kepada orang yang disakiti dan mengembalikan haknya",
+                    "Menunggu sampai orang tersebut lupa dengan sendirinya",
+                    "Bersedekah ke kotak amal masjid tanpa meminta maaf"
+                ],
+                answer: 1,
+                explanation: "Dosa yang berkaitan dengan hak sesama manusia (haqqul adami) tidak cukup hanya dengan beristigfar kepada Allah, tetapi wajib meminta maaf dan mengembalikan hak kepada orang yang bersangkutan."
+            },
+            {
+                no: 14,
+                type: 'pg',
+                topic: 'Pengertian Maaf dan Memaafkan',
+                question: `Perhatikan pernyataan berikut!<br>
+                <em>"Menghapus rasa dendam di dalam hati dan tidak menuntut balas atas kesalahan orang lain yang telah menyakiti kita, semata-mata karena mengharap rida Allah Swt."</em><br>
+                Pernyataan tersebut merupakan pengertian dari sikap ....`,
+                options: [
+                    "Meminta maaf",
+                    "Memaafkan",
+                    "Menyesali diri",
+                    "Rendah diri"
+                ],
+                answer: 1,
+                explanation: "Memaafkan adalah memberi ampun atas kesalahan orang lain tanpa ada rasa benci atau keinginan untuk membalas dendam."
+            },
+            {
+                no: 15,
+                type: 'pg',
+                topic: 'Akhlak: Maaf dan Memaafkan',
+                question: `Perhatikan terjemahan hadis Nabi Muhammad saw. berikut:<br>
+                <em>"Tidaklah Allah menambah bagi seorang hamba yang pemaaf kecuali kemuliaan."</em> (H.R. Muslim)<br>
+                Berdasarkan terjemahan hadis tersebut, sikap yang tepat ketika ada teman yang tidak sengaja menginjak kaki kita adalah ....`,
+                options: [
+                    "Membalas menginjak kakinya agar adil",
+                    "Memarahinya di depan teman-teman yang lain",
+                    "Memaafkannya dengan lapang dada karena ia tidak sengaja",
+                    "Mendiamkannya selama satu minggu penuh"
+                ],
+                answer: 2,
+                explanation: "Hadis tersebut mengajarkan bahwa memaafkan tidak akan membuat seseorang menjadi hina, justru Allah Swt. akan mengangkat derajat dan kemuliaannya."
+            },
+            {
+                no: 16,
+                type: 'pg',
+                topic: 'Pentingnya Menyatakan Penyesalan',
+                question: `Perhatikan tabel perilaku berikut ini!<br>
+                <table class="w-full my-3 border-collapse border border-slate-300 text-sm">
+                    <tr class="bg-slate-100">
+                        <th class="border border-slate-300 p-2 w-12">No</th>
+                        <th class="border border-slate-300 p-2">Contoh Perilaku</th>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2 text-center font-bold">1</td>
+                        <td class="border border-slate-300 p-2">Mengakui kesalahan dengan jujur tanpa mencari-cari alasan</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2 text-center font-bold">2</td>
+                        <td class="border border-slate-300 p-2">Menyalahkan teman lain agar terhindar dari hukuman</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2 text-center font-bold">3</td>
+                        <td class="border border-slate-300 p-2">Mengucapkan kata maaf dengan tulus dan wajah ramah</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-300 p-2 text-center font-bold">4</td>
+                        <td class="border border-slate-300 p-2">Berjanji dalam hati tidak akan mengulangi kesalahan yang sama</td>
+                    </tr>
+                </table>
+                Perilaku yang menunjukkan sikap penyesalan yang benar ditunjukkan oleh nomor ....`,
+                options: [
+                    "1, 2, dan 3",
+                    "1, 2, dan 4",
+                    "1, 3, dan 4",
+                    "2, 3, dan 4"
+                ],
+                answer: 2,
+                explanation: "Sikap penyesalan yang benar ditunjukkan dengan jujur mengakui kesalahan (1), mengucapkan maaf dengan tulus (3), dan berjanji tidak mengulanginya (4). Menyalahkan orang lain (2) adalah sikap tercela."
+            },
+            {
+                no: 17,
+                type: 'pg',
+                topic: 'Definisi Halal dan Haram (KBBI)',
+                question: `Menurut Kamus Besar Bahasa Indonesia (KBBI), pengertian kata <strong>halal</strong> yang paling tepat adalah ....`,
+                options: [
+                    "Diizinkan atau tidak dilarang oleh syarak",
+                    "Terlarang oleh undang-undang negara",
+                    "Sesuatu yang mahal dan sulit didapatkan",
+                    "Makanan yang rasanya lezat dan bergizi"
+                ],
+                answer: 0,
+                explanation: "Dalam KBBI, halal berarti diizinkan (tidak dilarang oleh syarak). Sedangkan haram berarti terlarang oleh undang-undang agama (syarak)."
+            },
+            {
+                no: 18,
+                type: 'pg',
+                topic: 'Dasar Hukum Halal dan Haram',
+                question: `Dalam menetapkan hukum halal dan haram suatu makanan, minuman, atau perbuatan dalam Islam, para ulama merujuk pada sumber hukum Islam secara berurutan. Urutan dasar hukum halal dan haram yang benar adalah ....`,
+                options: [
+                    "Ijtihad – Hadis – Al-Qur'an",
+                    "Al-Qur'an – Hadis – Ijtihad",
+                    "Hadis – Al-Qur'an – Adat Istiadat",
+                    "Al-Qur'an – Ijtihad – Hadis"
+                ],
+                answer: 1,
+                explanation: "Sumber hukum Islam secara berurutan adalah: 1) Al-Qur'an, 2) Hadis/Sunnah Nabi, dan 3) Ijtihad para ulama (seperti fatwa MUI)."
+            },
+            {
+                no: 19,
+                type: 'pg',
+                topic: 'Dasar Hukum Halal dan Haram (Istilah Nas)',
+                question: `Segala sesuatu yang telah ditetapkan kehalalan atau keharamannya secara jelas dan tegas di dalam teks Al-Qur'an maupun Hadis Nabi Muhammad saw. disebut hukum yang telah di-<em>nas</em>. Istilah <strong>nas</strong> dalam ilmu hukum Islam bermakna ....`,
+                options: [
+                    "Pendapat pribadi masyarakat setempat",
+                    "Ketentuan hukum yang tertulis jelas dalam Al-Qur'an atau Hadis",
+                    "Kebiasaan turun-temurun nenek moyang",
+                    "Peraturan yang dibuat oleh pemerintah daerah"
+                ],
+                answer: 1,
+                explanation: "Nas (nash) adalah dalil atau teks hukum yang sudah tertulis secara jelas dan pasti dalam Al-Qur'an dan Hadis."
+            },
+            {
+                no: 20,
+                type: 'pg',
+                topic: 'Penerapan Hukum Halal dan Haram (Lembaga Fatwa)',
+                question: `Perhatikan ilustrasi label resmi pada kemasan makanan berikut ini!<br>
+                <div class="my-3 flex justify-center">
+                    <div class="bg-emerald-50 border-2 border-emerald-700 rounded-2xl p-4 text-center w-56 shadow-sm">
+                        <div class="font-arab text-2xl font-bold text-emerald-900">حلال</div>
+                        <div class="text-xs font-extrabold tracking-widest text-emerald-800 mt-1">HALAL INDONESIA</div>
+                        <div class="text-[10px] text-slate-600 mt-0.5">BPJPH • Kemenag & MUI</div>
+                    </div>
+                </div>
+                Di Indonesia, lembaga keulamaan yang berwenang melakukan sidang penetapan fatwa kehalalan suatu produk makanan, minuman, obat-obatan, dan kosmetika adalah ....`,
+                options: [
+                    "Majelis Permusyawaratan Rakyat (MPR)",
+                    "Majelis Ulama Indonesia (MUI)",
+                    "Badan Meteorologi Klimatologi dan Geofisika (BMKG)",
+                    "Komisi Pemilihan Umum (KPU)"
+                ],
+                answer: 1,
+                explanation: "Majelis Ulama Indonesia (MUI) melalui Komisi Fatwa adalah lembaga yang berwenang menetapkan fatwa kehalalan produk di Indonesia (bersinergi dengan BPJPH Kementerian Agama)."
+            },
+            {
+                no: 21,
+                type: 'pg',
+                topic: 'Kisah Abu Bakar al-Ṣiddiq',
+                question: `Setelah peristiwa Isra Mikraj, banyak penduduk Makkah yang tidak percaya dan menganggap Nabi Muhammad saw. berbohong. Namun, sahabat Abu Bakar r.a. langsung membenarkan berita tersebut tanpa ragu sedikit pun. Karena peristiwa itulah Rasulullah saw. memberinya gelar ....`,
+                options: [
+                    "Al-Fārūq",
+                    "Al-Ṣiddīq",
+                    "Zunnūrain",
+                    "Asadullāh"
+                ],
+                answer: 1,
+                explanation: "Al-Ṣiddīq artinya orang yang selalu membenarkan (jujur dan percaya sepenuhnya terhadap kebenaran yang dibawa Nabi Muhammad saw.)."
+            },
+            {
+                no: 22,
+                type: 'pg',
+                topic: 'Kisah Abu Bakar al-Ṣiddiq',
+                question: `Pada masa pemerintahan Khalifah Abu Bakar al-Ṣiddiq, terjadi perang Yamamah yang menyebabkan banyak sahabat penghafal Al-Qur'an gugur syahid. Atas usulan Umar bin Khattab, Khalifah Abu Bakar melaksanakan jasa monumental bagi umat Islam hingga kini, yaitu ....`,
+                options: [
+                    "Membangun armada angkatan laut pertama",
+                    "Menetapkan kalender tahun Hijriah",
+                    "Mengumpulkan dan membukukan mushaf Al-Qur'an",
+                    "Memperluas wilayah Islam hingga ke Spanyol"
+                ],
+                answer: 2,
+                explanation: "Jasa paling monumental Khalifah Abu Bakar al-Ṣiddiq adalah kodifikasi (pengumpulan dan penulisan kembali) ayat-ayat Al-Qur'an ke dalam satu mushaf yang diketuai oleh Zaid bin Tsabit."
+            },
+            {
+                no: 23,
+                type: 'pg',
+                topic: 'Penerapan Hukum Halal dan Haram',
+                question: `Saat berbelanja makanan ringan atau minuman kemasan di minimarket, sikap teliti yang harus dilakukan oleh seorang muslim sebelum membelinya adalah ....`,
+                options: [
+                    "Memilih kemasan yang paling berwarna-warni dan mahal",
+                    "Memeriksa label Halal dan tanggal kedaluwarsa pada kemasan",
+                    "Langsung memakannya sebelum dibayar di kasir",
+                    "Membeli sebanyak-banyaknya meskipun tidak dibutuhkan"
+                ],
+                answer: 1,
+                explanation: "Sebagai bentuk kehati-hatian menerapkan hukum halal dan thayyib (baik), kita wajib memeriksa logo/label halal serta tanggal kedaluwarsa sebelum membeli produk kemasan."
+            },
+            {
+                no: 24,
+                type: 'pg',
+                topic: 'Penerapan Hukum Halal dan Haram',
+                question: `Manakah di antara perilaku berikut ini yang merupakan cara paling tepat untuk menghindari makanan dan minuman haram dalam kehidupan sehari-hari?`,
+                options: [
+                    "Makan dan minum apa saja asalkan rasanya enak dan gratis",
+                    "Membeli jajan dari uang hasil mengambil milik teman tanpa izin",
+                    "Memastikan bahan bakunya halal serta dibeli dari harta yang halal",
+                    "Mencicipi minuman memabukkan sedikit saja agar tahu rasanya"
+                ],
+                answer: 2,
+                explanation: "Makanan dan minuman halal harus memenuhi dua syarat: halal zat/bahannya (tidak mengandung babi, khamar, bangkai, dll.) dan halal cara memperolehnya (tidak dari mencuri/menipu)."
+            },
+            {
+                no: 25,
+                type: 'pg',
+                topic: 'Jasa-Jasa Khalifah Umar bin Khattab',
+                question: `Khalifah Umar bin Khattab dikenal sebagai pemimpin yang sangat adil, tegas, dan peduli terhadap rakyat kecil. Beliau sering melakukan ronda malam seorang diri untuk memastikan tidak ada rakyatnya yang kelaparan. Sikap keteladanan Umar bin Khattab yang dapat diterapkan oleh seorang ketua kelas di sekolah adalah ....`,
+                options: [
+                    "Membiarkan teman-teman bertengkar di dalam kelas",
+                    "Bersikap adil kepada semua teman tanpa membeda-bedakan",
+                    "Menggunakan jabatan ketua kelas untuk menyuruh-nyuruh teman",
+                    "Melindungi teman dekat saja ketika melanggar tata tertib"
+                ],
+                answer: 1,
+                explanation: "Keteladanan utama Khalifah Umar bin Khattab (al-Fārūq) adalah keadilan yang tidak pandang bulu dan rasa tanggung jawab penuh terhadap orang-orang yang dipimpinnya."
+            },
+
+            // ================= BAGIAN II: ISIAN SINGKAT (NO. 26 - 35) =================
+            {
+                no: 26,
+                type: 'isian',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Transliterasi)',
+                question: `Perhatikan ayat ke-2 Q.S. Aḍ-Ḍuḥā berikut!<br>
+                <div class="font-arab text-2xl sm:text-3xl text-right bg-emerald-50/60 p-4 rounded-xl my-3 border border-emerald-100" dir="rtl">
+                    وَالَّيْلِ اِذَا سَجٰىۙ
+                </div>
+                Bunyi bacaan transliterasi Latin dari ayat di atas adalah ....`,
+                keywords: ["wal-laili iza saja", "wallaili idza saja", "wal laili idza saja", "wallaili iza saja"],
+                sampleAnswer: "Wal-laili iżā sajā (Wallaili idza saja)",
+                explanation: "Ayat ke-2 Q.S. Aḍ-Ḍuḥā dibaca 'Wal-laili iżā sajā' yang artinya: dan demi malam apabila telah sunyi."
+            },
+            {
+                no: 27,
+                type: 'isian',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Hukum Bacaan Mad)',
+                question: `Perhatikan lafal ayat pertama Q.S. Aḍ-Ḍuḥā: <span class="font-arab text-2xl mx-1">وَالضُّحٰىۙ</span>. Pada huruf <span class="font-arab text-2xl mx-1">حٰى</span> terdapat fathah berdiri yang dibaca panjang 2 harakat. Hukum bacaan panjang 2 harakat tersebut disebut mad ....`,
+                keywords: ["thabi'i", "tabii", "thabii", "asli", "thobi'i", "thobii"],
+                sampleAnswer: "Mad Ṭabi'i (Mad Asli)",
+                explanation: "Huruf berharakat fathah berdiri (alif kecil) dibaca panjang 2 harakat (1 alif), hukum bacaannya adalah Mad Ṭabi'i (Mad Asli)."
+            },
+            {
+                no: 28,
+                type: 'isian',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Huruf Hijaiyah)',
+                question: `Perhatikan potongan ayat berikut: <span class="font-arab text-2xl mx-1">فَحَدِّثْ</span> (faḥaddiṡ). Jika diuraikan secara terpisah, huruf-huruf hijaiyah penyusun kata tersebut secara berurutan adalah ....`,
+                keywords: ["fa, ha, dal, tsa", "ف ح د ث", "fa ha dal tsa", "fa-ha-dal-tsa"],
+                sampleAnswer: "ف – ح – د – ث (Fa, Ha, Dal, Tsa)",
+                explanation: "Lafal فَحَدِّثْ tersusun dari 4 huruf hijaiyah yaitu: Fa (ف), Ha (ح), Dal (د), dan Tsa (ث)."
+            },
+            {
+                no: 29,
+                type: 'isian',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Salat Duha)',
+                question: `Kata <em>Aḍ-Ḍuḥā</em> berarti waktu pagi menjelang siang. Pelaksanaan ibadah salat sunah Duha dimulai sejak matahari terbit sepenggalah (sekitar pukul 07.00 pagi) hingga menjelang waktu salat ....`,
+                keywords: ["zuhur", "dzuhur", "dhuhur"],
+                sampleAnswer: "Zuhur (Dzuhur)",
+                explanation: "Waktu salat Duha dimulai kira-kira 15–20 menit setelah matahari terbit hingga menjelang masuk waktu salat Zuhur (waktu zawal)."
+            },
+            {
+                no: 30,
+                type: 'isian',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Analisis Nomor Ayat)',
+                question: `Salah satu pesan pokok Q.S. Aḍ-Ḍuḥā adalah perintah Allah Swt. agar kita selalu mensyukuri nikmat dengan cara menyebut-nyebut dan menceritakan nikmat pemberian Tuhan kita kepada orang lain sebagai ungkapan rasa syukur. Pesan ini terdapat pada Q.S. Aḍ-Ḍuḥā ayat ke-....`,
+                keywords: ["11", "sebelas", "ke-11"],
+                sampleAnswer: "11 (sebelas)",
+                explanation: "Ayat ke-11 berbunyi 'Wa ammā bini'mati rabbika faḥaddiṡ' yang artinya: Dan terhadap nikmat Tuhanmu, hendaklah engkau nyatakan (dengan bersyukur)."
+            },
+            {
+                no: 31,
+                type: 'isian',
+                topic: 'Q.S. Aḍ-Ḍuḥā (Menulis Potongan Ayat)',
+                question: `Lengkapilah potongan ayat ke-5 dari Q.S. Aḍ-Ḍuḥā berikut ini!<br>
+                <div class="font-arab text-2xl text-right bg-emerald-50/60 p-3 rounded-xl my-2 border border-emerald-100" dir="rtl">
+                    وَلَسَوْفَ يُعْطِيْكَ رَبُّكَ ..............
+                </div>
+                Kata lanjutan (baik tulisan Arab maupun Latinnya) untuk melengkapi ayat tersebut adalah ....`,
+                keywords: ["فَتَرْضٰى", "fatarda", "fatardha", "fatardla"],
+                sampleAnswer: "فَتَرْضٰى (fatarḍā)",
+                explanation: "Ayat ke-5 Q.S. Aḍ-Ḍuḥā berbunyi lengkap: وَلَسَوْفَ يُعْطِيْكَ رَبُّكَ فَتَرْضٰى (Wa lasaufa yu'ṭīka rabbuka fatarḍā)."
+            },
+            {
+                no: 32,
+                type: 'isian',
+                topic: 'Cara Allah Mengampuni Kesalahan Manusia',
+                question: `Setiap manusia pasti pernah melakukan kesalahan, baik disengaja maupun tidak disengaja. Apabila kita berbuat salah kepada Allah Swt., kita dianjurkan segera mengucapkan kalimat <em>istigfar</em> yang berbunyi ....`,
+                keywords: ["astaghfirullah", "astagfirullah", "أَسْتَغْفِرُ اللَّهَ"],
+                sampleAnswer: "Astaghfirullāhal-‘aẓīm (أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ)",
+                explanation: "Lafaz istigfar adalah 'Astaghfirullāh' atau 'Astaghfirullāhal-‘aẓīm' yang berarti Aku memohon ampun kepada Allah (Yang Maha Agung)."
+            },
+            {
+                no: 33,
+                type: 'isian',
+                topic: 'Makna Asmaulhusna',
+                question: `Allah Swt. adalah Zat Yang Maha Esa, tidak beranak dan tidak pula diperanakkan, serta tidak ada satu pun makhluk yang setara dengan-Nya. Sifat Allah Yang Maha Esa tersebut tercermin dalam asmaulhusna ....`,
+                keywords: ["al-wahid", "al wahid", "alwahid", "al-ahad", "al ahad"],
+                sampleAnswer: "al-Wāḥid (atau al-Aḥad)",
+                explanation: "Al-Wāḥid artinya Allah Maha Esa/Tunggal dalam zat, sifat, maupun perbuatan-Nya."
+            },
+            {
+                no: 34,
+                type: 'isian',
+                topic: 'Definisi Halal dan Haram',
+                question: `Secara umum dalam ajaran Islam, segala sesuatu yang apabila dikerjakan atau dikonsumsi akan mendapatkan pahala dan rida Allah Swt. disebut <strong>halal</strong>, sedangkan segala sesuatu yang dilarang keras oleh syariat Islam dan apabila dilanggar akan mendapatkan dosa disebut ....`,
+                keywords: ["haram"],
+                sampleAnswer: "Haram",
+                explanation: "Haram adalah segala sesuatu yang dilarang oleh Allah Swt. dan Rasul-Nya; jika ditinggalkan mendapat pahala, jika dikerjakan mendapat dosa."
+            },
+            {
+                no: 35,
+                type: 'isian',
+                topic: 'Dasar Hukum Halal dan Haram',
+                question: `Dalam Q.S. Al-Mā'idah ayat 3, Allah Swt. secara tegas mengharamkan bangkai, darah, daging babi, dan daging hewan yang disembelih bukan atas nama Allah. Penetapan keharaman makanan tersebut bersumber dari dasar hukum Islam yang pertama, yaitu ....`,
+                keywords: ["al-qur'an", "alquran", "al quran", "quran"],
+                sampleAnswer: "Al-Qur'an",
+                explanation: "Al-Qur'an adalah sumber/dasar hukum Islam yang pertama dan utama dalam menentukan halal dan haram."
+            },
+
+            // ================= BAGIAN III: URAIAN (NO. 36 - 40) =================
+            {
+                no: 36,
+                type: 'uraian',
+                topic: 'Pesan Pokok Q.S. Aḍ-Ḍuḥā',
+                question: `Q.S. Aḍ-Ḍuḥā mengajarkan kepada kita untuk selalu bersyukur atas nikmat Allah Swt. dan peduli terhadap sesama, terutama pada ayat ke-9, 10, dan 11. Sebutkan <strong>3 (tiga) amalan terpuji</strong> yang dianjurkan untuk kita lakukan dalam kehidupan sehari-hari berdasarkan pesan pokok Q.S. Aḍ-Ḍuḥā tersebut!`,
+                keywords: ["yatim", "peminta", "bersyukur", "duha", "optimis"],
+                sampleAnswer: "1) Menyayangi dan tidak berbuat sewenang-wenang/menghardik anak yatim (ayat 9).\n2) Bersikap santun dan tidak membentak orang yang meminta-minta/fakir miskin (ayat 10).\n3) Selalu bersyukur atas segala nikmat pemberian Allah Swt. dan memanfaatkannya untuk kebaikan (ayat 11).\n4) Membiasakan salat sunah Duha dan selalu optimis menghadapi masa depan.",
+                explanation: "Pesan pokok Q.S. Aḍ-Ḍuḥā meliputi: larangan menyakiti anak yatim, larangan menghardik peminta-minta, perintah mensyukuri nikmat Allah, serta optimisme bahwa masa depan akan lebih baik."
+            },
+            {
+                no: 37,
+                type: 'uraian',
+                topic: 'Akhlak & Syarat Ampunan Allah Swt.',
+                question: `Suatu hari, Budi bermain bola di dalam rumah sehingga tidak sengaja memecahkan vas bunga kesayangan ibunya. Karena takut dimarahi, Budi sempat berniat menyembunyikan pecahan vas tersebut. Menurut pendapatmu, bagaimana seharusnya sikap Budi yang benar terhadap ibunya agar mendapatkan maaf dari ibu dan ampunan dari Allah Swt.? Jelaskan!`,
+                keywords: ["jujur", "mengakui", "meminta maaf", "membersihkan", "tidak mengulangi"],
+                sampleAnswer: "Budi harus bersikap jujur mengakui kesalahannya kepada ibu tanpa berbohong, segera meminta maaf dengan tulus, membantu membersihkan pecahan vas bunga tersebut dengan hati-hati, serta berjanji tidak akan bermain bola di dalam rumah lagi (dan beristigfar kepada Allah Swt.).",
+                explanation: "Rida Allah terletak pada rida orang tua. Ketika berbuat salah kepada orang tua, cara terbaik adalah jujur, segera meminta maaf, bertanggung jawab memperbaiki kesalahan, dan tidak mengulanginya."
+            },
+            {
+                no: 38,
+                type: 'uraian',
+                topic: 'Pentingnya Menyatakan Penyesalan',
+                question: `Dalam pergaulan sehari-hari, orang yang berani mengakui kesalahannya dan segera meminta maaf disebut memiliki <strong>sikap ksatria</strong>. Jelaskan apa yang dimaksud dengan sikap ksatria tersebut dan mengapa kita tidak perlu merasa malu untuk meminta maaf terlebih dahulu!`,
+                keywords: ["berani", "jujur", "mengakui", "tanggung jawab", "mulia"],
+                sampleAnswer: "Sikap ksatria adalah sikap berani dan jujur mengakui kesalahan yang telah diperbuat serta bertanggung jawab menerima konsekuensinya tanpa menyalahkan orang lain. Kita tidak perlu malu meminta maaf karena meminta maaf justru menunjukkan kedewasaan, ketulusan hati, dan akan memuliakan derajat kita di hadapan Allah Swt. serta sesama manusia.",
+                explanation: "Meminta maaf bukanlah tanda kelemahan, melainkan bukti keberanian jiwa (ksatria) untuk memperbaiki hubungan persaudaraan."
+            },
+            {
+                no: 39,
+                type: 'uraian',
+                topic: 'Penerapan Hukum Halal dan Haram (Mubazir)',
+                question: `Saat menghadiri acara pesta pernikahan atau mengambil makanan di rumah, sebagian orang sering mengambil makanan dalam porsi yang sangat banyak, tetapi akhirnya tidak dihabiskan dan dibuang begitu saja. Perilaku tersebut termasuk perbuatan <strong>mubazir</strong>. Jelaskan apa arti mubazir dan mengapa Islam melarang perilaku tersebut!`,
+                keywords: ["sia-sia", "berlebihan", "membuang", "setan", "syukur"],
+                sampleAnswer: "Mubazir artinya perbuatan menyia-nyiakan atau membuang-buang sesuatu (seperti makanan, minuman, atau harta) secara berlebihan tanpa manfaat. Islam melarang perbuatan mubazir karena bertentangan dengan rasa syukur atas nikmat Allah, merugikan diri sendiri maupun orang lain yang masih kekurangan, dan pelakunya disebut sebagai saudara setan (Q.S. Al-Isrā' ayat 27).",
+                explanation: "Mubazir adalah sifat boros/menyia-nyiakan nikmat. Makanan halal sekalipun jika dikonsumsi secara berlebihan hingga terbuang menjadi perbuatan yang dibenci Allah."
+            },
+            {
+                no: 40,
+                type: 'uraian',
+                topic: 'Jasa-Jasa Khalifah Umar bin Khattab',
+                question: `Khalifah Umar bin Khattab r.a. melakukan banyak pembaruan dalam sistem pemerintahan dan administrasi negara yang sangat maju pada masanya. Sebutkan <strong>3 (tiga) contoh lembaga tinggi negara atau instansi di Indonesia</strong> saat ini yang mewarisi tata kelola pemerintahan yang pernah dibentuk pada masa Khalifah Umar bin Khattab!`,
+                keywords: ["keuangan", "pajak", "kehakiman", "pengadilan", "kepolisian", "tni", "militer", "pos"],
+                sampleAnswer: "1) Kementerian Keuangan / Direktorat Jenderal Pajak & Bea Cukai (mewarisi lembaga Baitul Mal dan Diwanul Kharaj/pajak).\n2) Mahkamah Agung / Lembaga Kehakiman & Pengadilan (mewarisi pemisahan lembaga peradilan/Qadhi).\n3) Kepolisian Negara Republik Indonesia / POLRI (mewarisi lembaga keamanan dan ronda malam/Asas).\n4) Tentara Nasional Indonesia / TNI (mewarisi Diwanul Jund / departemen pertahanan dan militer).\n5) PT Pos Indonesia / Kementerian Komunikasi (mewarisi lembaga pos dan kurir negara).",
+                explanation: "Khalifah Umar bin Khattab meletakkan fondasi administrasi negara modern seperti Baitul Mal (keuangan negara), lembaga peradilan independen, kepolisian, departemen militer, dan kantor pos."
+            }
+        ];
+
+        // State Aplikasi
+        let currentIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let doubtFlags = new Array(questions.length).fill(false);
+        let timerSeconds = 90 * 60; // 90 menit
+        let timerInterval = null;
+        let studentData = { name: '', number: '' };
+
+        // Fungsi Memulai Ujian
+        function startExam() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            const numberInput = document.getElementById('studentNumber').value.trim();
+            const errorEl = document.getElementById('nameError');
+
+            if (!nameInput) {
+                errorEl.classList.remove('hidden');
+                document.getElementById('studentName').focus();
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            studentData.name = nameInput;
+            studentData.number = numberInput || '-';
+
+            // Sembunyikan welcome, tampilkan ujian
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            document.getElementById('examHeaderControls').classList.remove('hidden');
+
+            buildNavGrids();
+            renderQuestion(0);
+            startTimer();
+        }
+
+        // Timer Mundur 90 Menit
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                updateTimerDisplay();
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            const display = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const timerEl = document.getElementById('timerDisplay');
+            timerEl.textContent = display;
+
+            if (timerSeconds < 300) { // Kurang dari 5 menit
+                timerEl.classList.add('text-red-400', 'animate-pulse');
+            }
+        }
+
+        // Membangun Tombol Navigasi Nomor Soal
+        function buildNavGrids() {
+            const gridPG = document.getElementById('navGridPG');
+            const gridIsian = document.getElementById('navGridIsian');
+            const gridUraian = document.getElementById('navGridUraian');
+
+            gridPG.innerHTML = '';
+            gridIsian.innerHTML = '';
+            gridUraian.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `navBtn-${idx}`;
+                btn.textContent = q.no;
+                btn.onclick = () => renderQuestion(idx);
+                btn.className = "h-9 w-full rounded-lg font-bold text-xs border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center";
+
+                if (q.type === 'pg') gridPG.appendChild(btn);
+                else if (q.type === 'isian') gridIsian.appendChild(btn);
+                else gridUraian.appendChild(btn);
+            });
+            updateNavStyles();
+        }
+
+        // Memperbarui Warna Tombol Navigasi & Penghitung Terjawab
+        function updateNavStyles() {
+            let answeredTotal = 0;
+
+            questions.forEach((q, idx) => {
+                const btn = document.getElementById(`navBtn-${idx}`);
+                if (!btn) return;
+
+                const ans = userAnswers[idx];
+                const isAnswered = ans !== null && ans !== '';
+                if (isAnswered) answeredTotal++;
+
+                // Reset classes
+                btn.className = "h-9 w-full rounded-lg font-bold text-xs transition flex items-center justify-center border ";
+
+                if (doubtFlags[idx]) {
+                    btn.className += "bg-amber-400 border-amber-500 text-slate-900 ";
+                } else if (isAnswered) {
+                    btn.className += "bg-emerald-600 border-emerald-700 text-white ";
+                } else {
+                    btn.className += "bg-white border-slate-300 text-slate-700 hover:bg-slate-100 ";
+                }
+
+                // Highlight soal aktif saat ini
+                if (idx === currentIndex) {
+                    btn.className += "ring-2 ring-offset-1 ring-slate-900 scale-105 ";
+                }
+            });
+
+            document.getElementById('answeredCount').textContent = `${answeredTotal} / ${questions.length} Terjawab`;
+        }
+
+        // Menampilkan Soal ke Layar
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = questions[index];
+
+            // Update Badges
+            document.getElementById('questionNumberBadge').textContent = `Soal No. ${q.no}`;
+            document.getElementById('questionTopicBadge').textContent = `Materi: ${q.topic}`;
+
+            const typeBadge = document.getElementById('questionTypeBadge');
+            if (q.type === 'pg') {
+                typeBadge.textContent = 'Pilihan Ganda';
+                typeBadge.className = 'bg-emerald-100 text-emerald-800 font-semibold text-xs px-2.5 py-1 rounded-md';
+            } else if (q.type === 'isian') {
+                typeBadge.textContent = 'Isian Singkat';
+                typeBadge.className = 'bg-blue-100 text-blue-800 font-semibold text-xs px-2.5 py-1 rounded-md';
+            } else {
+                typeBadge.textContent = 'Uraian';
+                typeBadge.className = 'bg-purple-100 text-purple-800 font-semibold text-xs px-2.5 py-1 rounded-md';
+            }
+
+            // Render Pertanyaan
+            document.getElementById('questionContent').innerHTML = q.question;
+
+            // Render Area Jawaban
+            const answerArea = document.getElementById('answerArea');
+            answerArea.innerHTML = '';
+
+            if (q.type === 'pg') {
+                const letters = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[index] === optIdx;
+                    const optionBtn = document.createElement('div');
+                    optionBtn.onclick = () => selectPGOption(optIdx);
+                    optionBtn.className = `p-3.5 sm:p-4 rounded-xl border-2 cursor-pointer transition flex items-start gap-3.5 ${
+                        isSelected 
+                        ? 'border-emerald-600 bg-emerald-50/80 shadow-sm' 
+                        : 'border-slate-200 hover:border-emerald-300 hover:bg-slate-50'
+                    }`;
+
+                    optionBtn.innerHTML = `
+                        <div class="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center font-bold text-sm ${
+                            isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'
+                        }">
+                            ${letters[optIdx]}
+                        </div>
+                        <div class="text-sm sm:text-base text-slate-800 pt-0.5 leading-snug">${opt}</div>
+                    `;
+                    answerArea.appendChild(optionBtn);
+                });
+            } else if (q.type === 'isian') {
+                const currentVal = userAnswers[index] || '';
+                answerArea.innerHTML = `
+                    <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+                        <label class="block text-xs font-bold text-blue-900 mb-2">Tuliskan jawaban singkat Anda di bawah ini:</label>
+                        <input type="text" id="isianInput" value="${escapeHtml(currentVal)}" oninput="saveTextAnswer(this.value)" placeholder="Ketik jawaban singkat di sini..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-base bg-white">
+                    </div>
+                `;
+            } else if (q.type === 'uraian') {
+                const currentVal = userAnswers[index] || '';
+                answerArea.innerHTML = `
+                    <div class="bg-purple-50/50 p-4 rounded-xl border border-purple-100">
+                        <label class="block text-xs font-bold text-purple-900 mb-2">Tuliskan penjelasan / uraian jawaban Anda secara lengkap:</label>
+                        <textarea id="uraianInput" rows="5" oninput="saveTextAnswer(this.value)" placeholder="Ketik jawaban uraian Anda di sini..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none text-base bg-white leading-relaxed">${escapeHtml(currentVal)}</textarea>
+                    </div>
+                `;
+            }
+
+            // Update tombol navigasi prev/next/doubt
+            document.getElementById('prevBtn').disabled = index === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            if (index === questions.length - 1) {
+                nextBtn.innerHTML = `<span>Selesai</span> <i class="fas fa-check"></i>`;
+                nextBtn.onclick = openSubmitModal;
+                nextBtn.className = "px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-sm flex items-center space-x-2 transition";
+            } else {
+                nextBtn.innerHTML = `<span>Selanjutnya</span> <i class="fas fa-chevron-right"></i>`;
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center space-x-2 transition";
+            }
+
+            const doubtBtn = document.getElementById('doubtBtn');
+            if (doubtFlags[index]) {
+                doubtBtn.className = "px-4 py-2.5 rounded-xl border border-amber-500 bg-amber-400 text-slate-900 font-bold text-sm flex items-center space-x-2 transition";
+            } else {
+                doubtBtn.className = "px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm flex items-center space-x-2 transition";
+            }
+
+            updateNavStyles();
+        }
+
+        function selectPGOption(optIdx) {
+            userAnswers[currentIndex] = optIdx;
+            renderQuestion(currentIndex);
+        }
+
+        function saveTextAnswer(val) {
+            userAnswers[currentIndex] = val.trim() === '' ? null : val;
+            updateNavStyles();
+        }
+
+        function toggleDoubt() {
+            doubtFlags[currentIndex] = !doubtFlags[currentIndex];
+            renderQuestion(currentIndex);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) renderQuestion(currentIndex - 1);
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) renderQuestion(currentIndex + 1);
+        }
+
+        // Modal Konfirmasi Selesai
+        function openSubmitModal() {
+            const answered = userAnswers.filter(a => a !== null && a !== '').length;
+            const unanswered = questions.length - answered;
+            const summaryText = document.getElementById('modalSummaryText');
+
+            if (unanswered > 0) {
+                summaryText.innerHTML = `Anda telah menjawab <strong>${answered}</strong> dari <strong>${questions.length}</strong> soal. Masih ada <span class="text-red-600 font-bold">${unanswered} soal</span> yang belum dijawab. Yakin ingin mengakhiri latihan?`;
+            } else {
+                summaryText.innerHTML = `Luar biasa! Anda telah menjawab seluruh <strong>${questions.length} soal</strong>. Klik "Ya, Selesai" untuk melihat nilai dan pembahasan.`;
+            }
+
+            document.getElementById('submitModal').classList.remove('hidden');
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submitModal').classList.add('hidden');
+        }
+
+        // Menghitung Nilai & Menampilkan Halaman Hasil
+        function finishExam() {
+            closeSubmitModal();
+            clearInterval(timerInterval);
+
+            document.getElementById('examScreen').classList.add('hidden');
+            document.getElementById('examHeaderControls').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            document.getElementById('resultStudentInfo').textContent = `Peserta: ${studentData.name} (${studentData.number})`;
+
+            let pgCorrect = 0;
+            let isianCorrect = 0;
+            let uraianPoints = 0;
+            let uraianAnswered = 0;
+
+            const reviewContainer = document.getElementById('reviewContainer');
+            reviewContainer.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const uAns = userAnswers[idx];
+                let statusBadge = '';
+                let userAnswerText = '';
+                let correctAnswerText = '';
+
+                if (q.type === 'pg') {
+                    const letters = ['A', 'B', 'C', 'D'];
+                    const isCorrect = uAns === q.answer;
+                    if (isCorrect) pgCorrect++;
+
+                    userAnswerText = uAns !== null ? `${letters[uAns]}. ${q.options[uAns]}` : '<span class="text-red-500 italic">Tidak dijawab</span>';
+                    correctAnswerText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+                    statusBadge = isCorrect
+                        ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fas fa-check"></i> Benar</span>`
+                        : `<span class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fas fa-times"></i> Kurang Tepat</span>`;
+
+                } else if (q.type === 'isian') {
+                    const cleanAns = (uAns || '').toLowerCase().trim();
+                    const isMatch = cleanAns !== '' && q.keywords.some(kw => cleanAns.includes(kw.toLowerCase()));
+                    if (isMatch) isianCorrect++;
+
+                    userAnswerText = uAns ? escapeHtml(uAns) : '<span class="text-red-500 italic">Tidak dijawab</span>';
+                    correctAnswerText = q.sampleAnswer;
+
+                    statusBadge = isMatch
+                        ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fas fa-check"></i> Tepat</span>`
+                        : `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fas fa-info-circle"></i> Cek Kunci</span>`;
+
+                } else if (q.type === 'uraian') {
+                    const cleanAns = (uAns || '').toLowerCase().trim();
+                    if (cleanAns !== '') {
+                        uraianAnswered++;
+                        // Hitung kemiripan kata kunci untuk estimasi skor uraian (maks 4 poin per soal = 20 poin total)
+                        let matchedKw = 0;
+                        q.keywords.forEach(kw => {
+                            if (cleanAns.includes(kw.toLowerCase())) matchedKw++;
+                        });
+                        const ratio = Math.min(1, matchedKw / Math.max(1, Math.ceil(q.keywords.length * 0.5)));
+                        uraianPoints += Math.max(1, Math.round(ratio * 4)); // Minimal 1 poin jika dijawab
+                    }
+
+                    userAnswerText = uAns ? `<div class="whitespace-pre-line">${escapeHtml(uAns)}</div>` : '<span class="text-red-500 italic">Tidak dijawab</span>';
+                    correctAnswerText = `<div class="whitespace-pre-line">${q.sampleAnswer}</div>`;
+
+                    statusBadge = cleanAns !== ''
+                        ? `<span class="bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fas fa-pen"></i> Evaluasi Mandiri</span>`
+                        : `<span class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fas fa-times"></i> Kosong</span>`;
+                }
+
+                // Bobot Nilai Standar ASAS: PG (25 x 2 = 50), Isian (10 x 3 = 30), Uraian (5 x 4 = 20) -> Total = 100
+                const card = document.createElement('div');
+                card.className = "p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3";
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-sm text-slate-800">Soal No. ${q.no}</span>
+                            <span class="text-xs text-slate-500">(${q.topic})</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    <div class="text-sm text-slate-800">${q.question}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm pt-2">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <span class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Jawaban Anda:</span>
+                            <div class="text-slate-700 font-medium">${userAnswerText}</div>
+                        </div>
+                        <div class="bg-emerald-50/70 p-3 rounded-lg border border-emerald-200">
+                            <span class="block text-[11px] font-bold uppercase text-emerald-700 mb-1">Kunci / Pedoman Jawaban:</span>
+                            <div class="text-emerald-950 font-semibold">${correctAnswerText}</div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-600 bg-blue-50/50 p-3 rounded-lg border border-blue-100">
+                        <strong class="text-blue-900">Pembahasan:</strong> ${q.explanation}
+                    </div>
+                `;
+                reviewContainer.appendChild(card);
+            });
+
+            // Kalkulasi Skor Akhir (50 + 30 + 20 = 100)
+            const pgScore = pgCorrect * 2;
+            const isianScore = isianCorrect * 3;
+            const totalScore = pgScore + isianScore + uraianPoints;
+
+            document.getElementById('finalScoreDisplay').textContent = totalScore;
+            document.getElementById('pgScoreDetail').textContent = `${pgCorrect} / 25 Benar (${pgScore} poin)`;
+            document.getElementById('isianScoreDetail').textContent = `${isianCorrect} / 10 Tepat (${isianScore} poin)`;
+            document.getElementById('uraianScoreDetail').textContent = `${uraianAnswered} / 5 Dijawab (~${uraianPoints}/20 poin)`;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Helper keamanan XSS untuk teks input user
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>
